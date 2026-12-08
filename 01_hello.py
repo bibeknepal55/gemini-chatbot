@@ -6,7 +6,6 @@ interaction = client.interactions.create( #sends a request to Gemini.
     )
 
 print("Gemini: " + interaction.output_text) #prints the text that Gemini returned in response to your input.
-
 # Display interaction information
 # print("Interaction ID:", interaction.id)
 # print("Status:", interaction.status)

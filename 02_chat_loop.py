@@ -1,5 +1,6 @@
 from config import MODEL, client
 
+#store previous interaction ID.     
 previous_id = None
 
 while True:
@@ -9,6 +10,7 @@ while True:
 
     request = {"model": MODEL, "input": user_text}
 
+# Continue previous conversation if one exists
     if previous_id: # check if there is a previous interaction ID
         request["previous_interaction_id"] = previous_id # connect the current request to the previous interaction
 

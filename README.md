@@ -1,0 +1,14 @@
+# Gemini Chatbot
+
+## Level 1: First API Request(hello.py)
+ - Does not remember previous chats. gives response at once.
+
+## Level 2: Chat Loop with Memory
+- Remembers the previous conversatioins.
+
+## Level 3: Persona and Settings
+- Created property assistant with custom instructions.
+
+## Level 4: Streaming Responses
+- Streaming responses using `stream=True`.
+- Reading events from the Gemini Interactions API.
