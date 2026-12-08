@@ -2,7 +2,6 @@ from pydantic import BaseModel # is the foundation we use to create structured d
 from typing import Literal #Restricts a field to spectific values.
 from pydantic import ValidationError 
 
-
 from config import MODEL, client
 
 class Property(BaseModel): # defining a model called Property. It represents one property listing.
@@ -15,17 +14,8 @@ class Property(BaseModel): # defining a model called Property. It represents one
 
 # The property description Gemini will analyze.
 
-listings = [
-    "3 BHK house for sale in Bhaisepati, Lalitpur. 4 aana land. Price: 3 crore 20 lakh.",
+listings = [input("Describe the property details like title, location, bedrooms, price, land area, and property type (house, apartment, or land): ")]
 
-    "A spacious apartment in Baneshwor, Kathmandu with 2 bedrooms. 1.5 crore. Land area: 2.5 aana.",
-
-    "Beautiful 5 BHK residential house located in Budhanilkantha. Built on 8 aana land. Asking price NPR 4,50,00,000.",
-
-    "Residential land available in Tokha, Kathmandu. Area: 6 aana. Price NPR 90 lakh.",
-
-    "Modern 3-bedroom apartment available in Lalitpur. Land area 2 aana. Contact for details."
-]
 
 for index, listing in enumerate(listings, start=1):
 

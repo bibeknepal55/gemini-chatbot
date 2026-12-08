@@ -12,3 +12,6 @@
 ## Level 4: Streaming Responses
 - Streaming responses using `stream=True`.
 - Reading events from the Gemini Interactions API.
+
+## Level 5: Structured JSON
+- Converts the raw information into presentable json format.
