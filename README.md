@@ -1,20 +1,60 @@
 # Gemini Chatbot
 
+## Setup:
+- Explored documentation: Gemini Chatbot Levels (GCB-0731)
+- Completed folder and environment setups
+- Created Gemini API key and stored in .env
+- Created config.py and defined MODEL(gemini-3.5-flash-lite) and client
+
 ## Level 1: First API Request(hello.py)
- - Does not remember previous chats. gives response at once.
+ - file name: `01_hello.py`
+ - Gives the response to the prompt
+ - Does not record/remember earlier conversations
 
 ## Level 2: Chat Loop with Memory
-- Remembers the previous conversatioins.
+- file name: `02_chat_loop.py`
+- Remembers the previous conversatioins
+- Used try except for API error
 
 ## Level 3: Persona and Settings
-- Created property assistant with custom instructions.
+- file name: `03_persona.py`
+- Created property assistant with custom instructions
+- adjusted thinking level and max tokens to test various questions
+
+- System instructions:
+- 1. SYSTEM_PROMPT = ("You are a concise property assistant.")
+- tries to talk on properties until diverted
+- 2. SYSTEM_PROMPT = (
+    "You are a concise property assistant. "
+    "Answer questions about buying and renting homes. "
+    "Skip long greetings, give direct practical answers, and keep every reply under four sentences. ")
+- Talks about properties but doesnot decline off-topic questions
+- 3. SYSTEM_PROMPT = (
+    "You are a concise property assistant. "
+    "Answer questions only about buying and renting homes. "
+    "Skip long greetings, give direct practical answers, and keep every reply under four sentences. "
+   "Politely decline any question not related to buying or renting homes."
+)
+- ignores/declines off-topic questions
 
 ## Level 4: Streaming Responses
-- Streaming responses using `stream=True`.
-- Reading events from the Gemini Interactions API.
+- file name: `04_streaming.py`
+- Streaming responses using `stream=True`
+- Reading events from the Gemini Interactions API
+- Prints interaction id and token usage
+- Event types that were received: (Event type: interaction.created
+Event type: interaction.status_update
+Event type: step.start
+Event type: step.delta
+Event type: step.stop
+Event type: step.start
+Event type: step.delta)
 
 ## Level 5: Structured JSON
-- Converts the raw information into presentable json format.
+- file name: `05_structured.py`
+- Converts multiple listings into valid Property objects
+- Missing value returns None
+
 
 ## Level 6: Property Assistant
 - Convert land measurements, and search property listing from db(list).
