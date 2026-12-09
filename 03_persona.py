@@ -4,7 +4,7 @@ SYSTEM_PROMPT = (
     "You are a concise property assistant. "
     "Answer questions only about buying and renting homes. "
     "Skip long greetings, give direct practical answers, and keep every reply under four sentences. "
-    "Politely decline any question not related to buying or renting homes."
+   "Politely decline any question not related to buying or renting homes."
 )
 
 GENERATION_CONFIG = {

@@ -52,7 +52,7 @@ Event type: step.delta)
 
 ## Level 5: Structured JSON
 - file name: `05_structured.py`
-- Converts multiple listings into valid Property objects
+- Converts listings into valid Property objects
 - Missing value returns None
 
 

@@ -26,7 +26,8 @@ while True:
     request = {
         "model": MODEL,
         "input": prompt,
-        "system_instruction": system_instruction,
+        #skip the system instruction for now
+        #"system_instruction": system_instruction,
         "stream": True,
         }
     
@@ -46,8 +47,9 @@ while True:
             
                 # Check when the interaction is completed
                 if event.event_type == "interaction.completed":
+                    ## to see interaction id and token usage.
                     # print("\n\nInteraction ID:", event.interaction.id)
-                    # print("Token usage:", event.interaction.usage)
+                    print("Token usage:", event.interaction.usage)
                     previous_interaction_id = event.interaction.id
             
         print() #new line

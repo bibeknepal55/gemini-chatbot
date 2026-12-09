@@ -6,7 +6,7 @@ from config import MODEL, client
 
 class Property(BaseModel): # defining a model called Property. It represents one property listing.
     title: str
-    location: str
+    location: str | None = None
     bedrooms: int | None = None
     price_npr: int | None = None
     land_area_aana: float | None = None
@@ -31,13 +31,15 @@ for index, listing in enumerate(listings, start=1):
             {listing}
 
             Rules:
-            - Convert prices into NPR integers.
+            - Convert prices into NPR integers (e.g., 4 cr -> 40000000, 90 lakh -> 9000000).
+            - If location is missing, return null.
             - If price is missing, return null.
             - If bedrooms are missing or not applicable, return null.
-            - Never invent missing information.
+            - If land area is missing, return null.
+            - Never invent, guess, or assume missing information.
             - property_type must be house, apartment, or land.
             - Extract land area in aana as a number.
-            - dont duplicate information.
+            - Do not duplicate information.
             """,
             response_format={
                 "type": "text",

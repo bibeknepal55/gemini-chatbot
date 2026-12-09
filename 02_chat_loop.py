@@ -14,7 +14,9 @@ while True:
     if previous_id: # check if there is a previous interaction ID
         request["previous_interaction_id"] = previous_id # connect the current request to the previous interaction
 
-    interaction = client.interactions.create(**request) # 
-
-    print("Gemini: " + interaction.output_text)
-    previous_id = interaction.id
+    try:
+        interaction = client.interactions.create(**request) # 
+        print("Gemini: " + interaction.output_text)
+        previous_id = interaction.id
+    except Exception as e:
+        print("An error occurred: ", e)
