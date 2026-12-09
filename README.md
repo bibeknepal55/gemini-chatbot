@@ -23,19 +23,19 @@
 
 - System instructions:
 - 1. SYSTEM_PROMPT = ("You are a concise property assistant."
-    tries to talk on properties until diverted
+   - tries to talk on properties until diverted
 - 2. SYSTEM_PROMPT = (
     "You are a concise property assistant. "
     "Answer questions about buying and renting homes. "
     "Skip long greetings, give direct practical answers, and keep every reply under four sentences. ")
-    Talks about properties but doesnot decline off-topic questions
+    - Talks about properties but doesnot decline off-topic questions
 - 3. SYSTEM_PROMPT = (
     "You are a concise property assistant. "
     "Answer questions only about buying and renting homes. "
     "Skip long greetings, give direct practical answers, and keep every reply under four sentences. "
    "Politely decline any question not related to buying or renting homes."
     )
-    ignores/declines off-topic questions
+    - ignores/declines off-topic questions
 
 ## Level 4: Streaming Responses
 - file name: `04_streaming.py`
@@ -67,3 +67,7 @@ Event type: step.delta)
 - Without and with google search response made
 - Google Search grounding is not available on the current API key's free-tier quota and returned: `google.genai._interactions_errors.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details.', 'code': 'too_many_requests'}}`
 
+## Level 8: Image Input
+- Read jpg image in binary mode and encode the img using Base64
+- Gives the image's detail in JSON.
+- Tested using free stock image.
