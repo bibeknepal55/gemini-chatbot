@@ -13,13 +13,12 @@ class Property(BaseModel): # defining a model called Property. It represents one
     property_type: Literal["house", "apartment", "land"] 
 
 # The property description Gemini will analyze.
-
 listings = [input("Describe the property details like title, location, bedrooms, price, land area, and property type (house, apartment, or land): ")]
 
 
 for index, listing in enumerate(listings, start=1):
 
-    print(f"\n--- Listing {index} ---")
+    print(f"\n--- Listings ---")
 
     raw_text = ""
 
@@ -38,6 +37,7 @@ for index, listing in enumerate(listings, start=1):
             - Never invent missing information.
             - property_type must be house, apartment, or land.
             - Extract land area in aana as a number.
+            - dont duplicate information.
             """,
             response_format={
                 "type": "text",
@@ -61,26 +61,4 @@ for index, listing in enumerate(listings, start=1):
         print("Could not process listing:", error)
 
 
-interaction = client.interactions.create(
-    model=MODEL,
-    input=f"""
-        Extract the property details from this listing: {listing}
 
-        Rules:
-        - Convert all prices into NPR as integers.
-        - If the price is missing, return null.
-        - Never invent or estimate missing information.
-        - Classify property_type as house, apartment, or land.
-        - Extract land area in aana as a number.
-        """,
-    response_format={ # Tells Gemini to return JSON matching our schema.
-        "type": "text",
-        "mime_type": "application/json",
-        "schema": Property.model_json_schema() #Generates the required JSON structure.
-    },
-)
-
-property_data = Property.model_validate_json(interaction.output_text) 
-# Converts Gemini's JSON response into a validated Python Property object.
-
-print(property_data)
