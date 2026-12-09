@@ -57,5 +57,13 @@ Event type: step.delta)
 
 
 ## Level 6: Property Assistant
-- Convert land measurements, and search property listing from db(list).
+- file name: `06_tools.py`
+- Convert land measurements, and search property listing from db(list)
+- Property question is answered from the list
+- Off topic message doesnot call functions
+
+## Level 7: Google search grounding
+- file name: `07_search.py`
+- Without and with google search response made
+- Google Search grounding is not available on the current API key's free-tier quota and returned: `google.genai._interactions_errors.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details.', 'code': 'too_many_requests'}}`
 
