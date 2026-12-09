@@ -15,3 +15,7 @@
 
 ## Level 5: Structured JSON
 - Converts the raw information into presentable json format.
+
+## Level 6: Property Assistant
+- Convert land measurements, and search property listing from db(list).
+
