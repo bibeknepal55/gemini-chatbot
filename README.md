@@ -22,20 +22,20 @@
 - adjusted thinking level and max tokens to test various questions
 
 - System instructions:
-- 1. SYSTEM_PROMPT = ("You are a concise property assistant.")
-- tries to talk on properties until diverted
+- 1. SYSTEM_PROMPT = ("You are a concise property assistant."
+    tries to talk on properties until diverted
 - 2. SYSTEM_PROMPT = (
     "You are a concise property assistant. "
     "Answer questions about buying and renting homes. "
     "Skip long greetings, give direct practical answers, and keep every reply under four sentences. ")
-- Talks about properties but doesnot decline off-topic questions
+    Talks about properties but doesnot decline off-topic questions
 - 3. SYSTEM_PROMPT = (
     "You are a concise property assistant. "
     "Answer questions only about buying and renting homes. "
     "Skip long greetings, give direct practical answers, and keep every reply under four sentences. "
    "Politely decline any question not related to buying or renting homes."
-)
-- ignores/declines off-topic questions
+    )
+    ignores/declines off-topic questions
 
 ## Level 4: Streaming Responses
 - file name: `04_streaming.py`
