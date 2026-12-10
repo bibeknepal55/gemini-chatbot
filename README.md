@@ -79,6 +79,7 @@ Event type: step.delta)
 - Shows the token count.
 - example of token count:
     Read token usage.
+    
             usage = interaction.usage 
             usage_data = usage.model_dump(exclude_none=True) 
 
