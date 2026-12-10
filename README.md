@@ -72,3 +72,23 @@ Event type: step.delta)
 - Read jpg image in binary mode and encode the img using Base64
 - Gives the image's detail in JSON. (with three fields)
 - Tested using free stock image.
+
+## Level 9: History and Token
+- file name: `09_history.py`
+- Remembers earlier turns from the chat_history, not from the gemini server.
+- Shows the token count.
+- example of token count:
+    Read token usage.
+            usage = interaction.usage 
+            usage_data = usage.model_dump(exclude_none=True) 
+
+            input_tokens = usage_data.get("total_input_tokens", 0)
+            output_tokens = usage_data.get("total_output_tokens", 0)
+            turn_tokens = usage_data.get(
+                "total_tokens",
+                input_tokens + output_tokens #calculates total tokens.
+            )
+- usage: stores the interaction details like token usage.
+- usage_data: converts usage data in python dictionary.
+- input_rokens, output_tokens: reads input and output tokens.
+- turn tokens: prints total tokens in a session.
