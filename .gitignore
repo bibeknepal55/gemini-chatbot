@@ -3,3 +3,5 @@
 __pycache
 __pycache__/
 chats/
+chat_history/
+room.jpg

@@ -68,6 +68,7 @@ Event type: step.delta)
 - Google Search grounding is not available on the current API key's free-tier quota and returned: `google.genai._interactions_errors.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details.', 'code': 'too_many_requests'}}`
 
 ## Level 8: Image Input
+- file name: `08_image.py`
 - Read jpg image in binary mode and encode the img using Base64
-- Gives the image's detail in JSON.
+- Gives the image's detail in JSON. (with three fields)
 - Tested using free stock image.
