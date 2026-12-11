@@ -100,9 +100,7 @@ Event type: step.delta)
 - terminal session:
 (.venv) bibeknepal55@Bibeks-MacBook-Air gemini-chatbot % python 10_assistant.py
 
-================================
        PROPERTY ASSISTANT
-================================
 Ask questions about properties.
 Commands: /reset, /usage, /quit
 
