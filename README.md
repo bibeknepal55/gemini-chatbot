@@ -55,7 +55,6 @@ Event type: step.delta)
 - Converts listings into valid Property objects
 - Missing value returns None
 
-
 ## Level 6: Property Assistant
 - file name: `06_tools.py`
 - Convert land measurements, and search property listing from db(list)
@@ -93,3 +92,79 @@ Event type: step.delta)
 - usage_data: converts usage data in python dictionary.
 - input_rokens, output_tokens: reads input and output tokens.
 - turn tokens: prints total tokens in a session.
+
+## Level 10: The assistant
+- file name: `10_assistant.py`
+- Used stateful history, to record the history in gemini server and minimize local storage usage.
+- /reset, /usage and /quit works well.
+- terminal session:
+(.venv) bibeknepal55@Bibeks-MacBook-Air gemini-chatbot % python 10_assistant.py
+
+================================
+       PROPERTY ASSISTANT
+================================
+Ask questions about properties.
+Commands: /reset, /usage, /quit
+
+You: convert 2 ropani into aana
+
+Gemini: 
+
+Token usage:
+Input tokens: 382
+Output tokens: 32
+Total tokens: 414
+Session total: 414
+Usage fields: {'initial_input_tokens': 382, 'input_tokens_by_modality': [{'modality': 'text', 'tokens': 382}], 'total_cached_tokens': 0, 'total_input_tokens': 382, 'total_output_tokens': 32, 'total_thought_tokens': 0, 'total_tokens': 414, 'total_tool_use_tokens': 0}
+
+Executing tool: convert_area
+
+Gemini: 2 ropani is equal to 32 aana. Let me know if you need help with any other property or area conversions!
+
+Token usage:
+Input tokens: 440
+Output tokens: 27
+Total tokens: 467
+Session total: 881
+Usage fields: {'initial_input_tokens': 440, 'input_tokens_by_modality': [{'modality': 'text', 'tokens': 440}], 'total_cached_tokens': 0, 'total_input_tokens': 440, 'total_output_tokens': 27, 'total_thought_tokens': 0, 'total_tokens': 467, 'total_tool_use_tokens': 0}
+
+
+
+You: find properties in ktm under npr 4 cr
+
+Gemini: 
+
+Token usage:
+Input tokens: 480
+Output tokens: 30
+Total tokens: 510
+Session total: 1391
+Usage fields: {'initial_input_tokens': 480, 'input_tokens_by_modality': [{'modality': 'text', 'tokens': 480}], 'total_cached_tokens': 0, 'total_input_tokens': 480, 'total_output_tokens': 30, 'total_thought_tokens': 0, 'total_tokens': 510, 'total_tool_use_tokens': 0}
+
+Executing tool: search_properties
+
+Gemini: I couldn't find any properties in Kathmandu under 4 crore NPR in my current listings. Please let me know if you would like to try a different location or budget.
+
+Token usage:
+Input tokens: 533
+Output tokens: 35
+Total tokens: 568
+Session total: 1959
+Usage fields: {'initial_input_tokens': 533, 'input_tokens_by_modality': [{'modality': 'text', 'tokens': 533}], 'total_cached_tokens': 0, 'total_input_tokens': 533, 'total_output_tokens': 35, 'total_thought_tokens': 0, 'total_tokens': 568, 'total_tool_use_tokens': 0}
+
+
+
+You: what did i asked in first conversation?
+
+Gemini: In our first conversation, you asked to convert 2 ropani into aana. I am here to help you with property buying, renting, and related area conversions. Let me know if you need assistance with any other property-related questions!
+
+Token usage:
+Input tokens: 578
+Output tokens: 49
+Total tokens: 627
+Session total: 2586
+Usage fields: {'initial_input_tokens': 578, 'input_tokens_by_modality': [{'modality': 'text', 'tokens': 578}], 'total_cached_tokens': 0, 'total_input_tokens': 578, 'total_output_tokens': 49, 'total_thought_tokens': 0, 'total_tokens': 627, 'total_tool_use_tokens': 0}
+
+
+
+You: 

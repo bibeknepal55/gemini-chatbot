@@ -8,6 +8,7 @@ load_dotenv()
 MODEL = "gemini-3.5-flash-lite"
 
 # Create Gemini client
+
 client = genai.Client() # ->
 #creates the object used to communicate with Gemini.
 # & reads the API key from the environment variable. 
