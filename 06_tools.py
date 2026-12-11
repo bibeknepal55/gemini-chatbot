@@ -1,7 +1,27 @@
 from config import MODEL, client
 import json
 
+def convert_currency(amount, from_currency, to_currency):
 
+    conversion_rates = {
+        "usd": 1.0,  # Base currency
+        "npr": 150.0,  # Example conversion rate: 1 USD
+        "inr": 100.0,   # Example conversion rate: 1 USD
+        "eur": 0.9,    # Example conversion rate: 1 USD
+        "aud": 1.5,    # Example conversion rate: 1 USD
+    }
+
+    if from_currency not in conversion_rates or to_currency not in conversion_rates:
+        raise ValueError("Invalid currency code")
+
+    if amount <= 0:
+        raise ValueError("Amount cannot be negative or zero.")
+
+    usd_amount = amount / conversion_rates[from_currency]
+    converted_amount = usd_amount * conversion_rates[to_currency]
+
+    return round(converted_amount, 2)  # rounding to 2 decimal places for currency precision
+    
 def convert_area(value, from_unit, to_unit):
 
     conversion_factors = { # every unit in square feet.
@@ -120,10 +140,41 @@ property_tool = {
     }
 }
 
+currency_tool = {
+    "type": "function",
+    "name": "convert_currency",
+    "description": (
+        "Convert currency between USD, NPR, INR, EUR, and AUD."
+        "Use this function whenever the user asks"
+        "for a currency conversion."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "amount": {
+                "type": "number",
+                "description": "The amount of money to convert.",
+            },
+            "from_currency": {
+                "type": "string",
+                "enum": ["usd", "npr", "inr", "eur", "aud"],
+                "description": "The currency code to convert from.",
+            },
+            "to_currency": {
+                "type": "string",
+                "enum": ["usd", "npr", "inr", "eur", "aud"],
+                "description": "The currency code to convert to.",
+            }
+        },
+        "required": ["amount", "from_currency", "to_currency"],
+    }
+}
+
 # connecting tool name to python functions
 available_tools = {
     "convert_area": convert_area,
-    "search_properties": search_properties
+    "search_properties": search_properties,
+    "convert_currency": convert_currency
 }
 
 # main function calling
@@ -140,7 +191,7 @@ def main():
             request = {
                 "model": MODEL,
                 "input": current_input,
-                "tools": [area_tool, property_tool]
+                "tools": [area_tool, property_tool, currency_tool],
             }
 
             if previous_id is not None:
